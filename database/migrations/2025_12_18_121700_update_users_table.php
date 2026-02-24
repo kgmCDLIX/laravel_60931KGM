@@ -19,10 +19,9 @@ return new class extends Migration {
             $table->foreignId('city_id')->nullable()->after('phone')
                 ->constrained('cities')->nullOnDelete();
 
-            // пароль на хэш пароль
             $table->string('password_hash')->after('phone');
 
-            // лишние поля чистим
+            // лишние поля
             $table->dropColumn([
                 'email_verified_at',
                 'remember_token',
@@ -45,7 +44,7 @@ return new class extends Migration {
 
             $table->timestamp('updated_at')->nullable();
 
-            // удалить добавленные нами поля
+            // удалить добавленные поля
             $table->dropForeign(['city_id']);
             $table->dropColumn([
                 'city_id',
