@@ -13,6 +13,8 @@ class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
+    
+    public const UPDATED_AT = null;
 
     /**
      * The attributes that are mass assignable.
@@ -22,7 +24,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
-        'password',
+        'password_hash',
     ];
 
     /**
@@ -31,8 +33,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $hidden = [
-        'password',
-        'remember_token',
+        'password_hash',
     ];
 
     /**
@@ -43,8 +44,7 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password_hash' => 'hashed',
         ];
     }
 
@@ -57,6 +57,11 @@ class User extends Authenticatable
 
     public function favorites(): BelongsToMany{
         return $this->belongsToMany(Listing::class, 'favorites');
+    }
+
+    public function getAuthPasswordName(): string
+    {
+        return 'password_hash';
     }
 
 }

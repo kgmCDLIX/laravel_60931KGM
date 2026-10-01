@@ -154,6 +154,46 @@ class DatabaseSeeder extends Seeder
         ]);
 
 
+        // Дополнительные объявления для демонстрации пагинации
+        for ($i = 1; $i <= 6; $i++) {
+            DB::table('listings')->insert([
+                'user_id' => $user1Id,
+                'category_id' => $tshirtsId,
+                'city_id' => $surgutId,
+                'title' => "Тестовое объявление $i",
+                'offer_type' => 'sell',
+                'description' => "Тестовое описание объявления $i",
+                'price' => 1000 + ($i * 100),
+                'gender' => 'male',
+                'size' => 'M',
+                'condition' => 'used',
+                'status' => 'active',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+
+        for ($i = 1; $i <= 6; $i++) {
+            $number = 6 + $i;
+
+            DB::table('listings')->insert([
+                'user_id' => $user2Id,
+                'category_id' => $tshirtsId,
+                'city_id' => $surgutId,
+                'title' => "Тестовое объявление $number",
+                'offer_type' => 'sell',
+                'description' => "Тестовое описание объявления $number",
+                'price' => 600 + ($i * 250),
+                'gender' => 'female',
+                'size' => 'M',
+                'condition' => 'used',
+                'status' => 'active',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+
+
         // Фотографии объявлений
         DB::table('listing_photos')->insert([
             [

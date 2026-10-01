@@ -8,6 +8,7 @@ use App\Models\Listing;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class ListingController extends Controller
 {
@@ -19,8 +20,11 @@ class ListingController extends Controller
         return view('listings.show', compact('listing', 'users'));
     }
 
-    public function index(){
-        $listings = Listing::all();
+    public function index(Request $request)
+    {
+        $perpage = $request->perpage ?? 5;
+        $listings = Listing::paginate($perpage)->withQueryString();
+
         return view('listings.index', compact('listings'));
     }
 
@@ -50,18 +54,7 @@ class ListingController extends Controller
         ]);
 
         Listing::create($validated);
-    }
-
-    public function edit($id)
-    {
-        $listing = Listing::findOrFail($id);
-
-        return view('listings.edit', [
-            'listing' => $listing,
-            'categories' => Category::all(),
-            'users' => User::all(),
-            'cities' => City::all()
-        ]);
+        return redirect('/listings');
     }
 
     public function update(Request $request, $id){
@@ -86,11 +79,34 @@ class ListingController extends Controller
         return redirect('/listings');
     }
 
+        public function edit($id)
+    {
+        $listing = Listing::findOrFail($id);
+
+        if (! Gate::allows('edit-listing', $listing)) {
+            return redirect('/error')->with('message', 'У вас нет прав на редактирование этого объявления');
+        }
+
+
+        return view('listings.edit', [
+            'listing' => $listing,
+            'categories' => Category::all(),
+            'users' => User::all(),
+            'cities' => City::all()
+        ]);
+    }
+
     public function destroy($id){
         $listing = Listing::findOrFail($id);
 
+        if (! Gate::allows('delete-listing', $listing)) {
+            return redirect('/error')->with('message', 'У вас нет прав на удаление этого объявления');
+        }
+
         $listing->delete();
 
-        return redirect('/listings');
+        return redirect('/listings')->withErrors([
+            'success' => 'Объявление успешно удалено',
+        ]);
     }
 }
