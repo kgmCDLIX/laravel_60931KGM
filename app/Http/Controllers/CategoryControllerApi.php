@@ -1,0 +1,42 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\Category;
+use Illuminate\Http\Request;
+
+class CategoryControllerApi extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        return response(Category::all());
+    }
+    
+    public function show(string $id)
+    {
+        return response(Category::find($id));
+    }
+
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}

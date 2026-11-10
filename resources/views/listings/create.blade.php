@@ -205,6 +205,11 @@
                             Бесплатно
                         </option>
 
+                        <option value="change">
+                            @if(old('offer_type') == 'change') selected @endif>
+                            Обмен
+                        </option>
+
                     </select>
 
                     @error('offer_type')
@@ -254,28 +259,28 @@
 
                 <div class="mb-3">
                     <label for="status" class="form-label">Статус</label>
-                
+
                     <select class="form-select @error('status') is-invalid @enderror"
                             id="status"
                             name="status">
-                
+
                         <option value="Активно"
                             @if(old('status') == 'Активно') selected @endif>
                             Активно
                         </option>
-                
+
                         <option value="Завершено"
                             @if(old('status') == 'Завершено') selected @endif>
                             Завершено
                         </option>
-                
+
                         <option value="Скрыто"
                             @if(old('status') == 'Скрыто') selected @endif>
                             Скрыто
                         </option>
-                
+
                     </select>
-                
+
                     @error('status')
                         <div class="invalid-feedback">
                             {{ $message }}
